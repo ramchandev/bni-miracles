@@ -5,19 +5,16 @@ import {
   Text,
   Image,
   StyleSheet,
-  Svg,
-  Path,
 } from "@react-pdf/renderer";
 import {
   ROSTER_CARDS_PER_PAGE,
   ROSTER_CORE_VALUES,
   chunkMembers,
   emptyRosterLeadership,
-  rosterTermLabel,
   type RosterMember,
   type RosterPayload,
 } from "@/lib/member-roster";
-import { NetworkingNodes } from "@/components/roster/NetworkingNodes";
+import { GroupIcon } from "@/components/roster/RosterIcons";
 import {
   RosterLeadershipPages,
   RosterCrorepathiPage,
@@ -34,7 +31,6 @@ const INK = "#1A1A1A";
 const SLATE = "#374151";
 const MUTED = "#6B7280";
 const RULE = "#F3D4D8";
-const GREY = "#94A3B8";
 const DIVIDER = "#FCE7EA";
 
 const s = StyleSheet.create({
@@ -291,105 +287,124 @@ const s = StyleSheet.create({
     color: MUTED,
   },
 
-  /* ── Cover (roster sheet style) ── */
+  /* ── Cover (clean white directory) ── */
   cover: {
     backgroundColor: "#FFFFFF",
-    padding: 0,
+    paddingTop: 48,
+    paddingHorizontal: 48,
+    paddingBottom: 40,
+    justifyContent: "space-between",
     fontFamily: "Helvetica",
   },
-  coverTop: {
-    height: "52%",
-    paddingTop: 42,
-    paddingHorizontal: 40,
-    paddingBottom: 24,
-    position: "relative",
+  coverContent: {
+    alignItems: "flex-start",
   },
-  coverTopLogo: {
-    width: 168,
-    height: 70,
+  coverLogo: {
+    width: 160,
+    height: 66,
     objectFit: "contain",
+    marginBottom: 36,
   },
-  coverArtWrap: {
-    position: "absolute",
-    top: 70,
-    right: 28,
+  coverEyebrow: {
+    color: MUTED,
+    fontSize: 10,
+    fontFamily: "Helvetica-Bold",
+    letterSpacing: 2.4,
+    textTransform: "uppercase",
+    marginBottom: 12,
   },
-  coverBottom: {
-    height: "48%",
-    backgroundColor: RED,
-    position: "relative",
-    overflow: "hidden",
+  coverTitle: {
+    color: INK,
+    fontSize: 42,
+    fontFamily: "Helvetica-Bold",
+    letterSpacing: -0.6,
+    lineHeight: 1.05,
+    marginBottom: 12,
   },
-  coverDiagonal: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+  coverChapter: {
+    color: SLATE,
+    fontSize: 15,
+    marginBottom: 6,
   },
-  coverBottomInner: {
-    flex: 1,
+  coverTagline: {
+    color: MUTED,
+    fontSize: 11,
+    marginBottom: 28,
+    lineHeight: 1.45,
+  },
+  coverMetaRow: {
     flexDirection: "row",
-    paddingTop: 48,
-    paddingHorizontal: 40,
-    paddingBottom: 36,
-    justifyContent: "space-between",
+    gap: 12,
+    marginBottom: 28,
   },
-  coverLeftCopy: {
-    flex: 1,
-    justifyContent: "center",
-    paddingRight: 20,
-    maxWidth: 320,
+  coverMetaCard: {
+    backgroundColor: "#F9FAFB",
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    minWidth: 120,
   },
-  coverRosterTitle: {
-    color: "#FFFFFF",
-    fontSize: 28,
+  coverMetaLabel: {
+    color: MUTED,
+    fontSize: 8,
     fontFamily: "Helvetica-Bold",
     letterSpacing: 1.2,
-    marginBottom: 18,
+    textTransform: "uppercase",
+    marginBottom: 4,
   },
-  coverCity: {
-    color: "#FFFFFF",
-    fontSize: 34,
+  coverMetaValue: {
+    color: INK,
+    fontSize: 15,
+    fontFamily: "Helvetica-Bold",
+  },
+  coverPillsLabel: {
+    color: MUTED,
+    fontSize: 8,
     fontFamily: "Helvetica-Bold",
     letterSpacing: 1.4,
-    marginBottom: 2,
+    textTransform: "uppercase",
+    marginBottom: 10,
   },
-  coverRegion: {
-    color: "#FFFFFF",
-    fontSize: 18,
+  coverGroupList: {
+    flexDirection: "column",
+    gap: 7,
+  },
+  coverGroupRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderWidth: 1,
+    borderColor: RED_BORDER,
+    backgroundColor: "#FFF8F8",
+    borderRadius: 8,
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    alignSelf: "stretch",
+    maxWidth: 320,
+  },
+  coverGroupText: {
+    fontSize: 9,
     fontFamily: "Helvetica-Bold",
-    letterSpacing: 1.8,
-    marginBottom: 16,
+    color: INK,
   },
-  coverTerm: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontFamily: "Helvetica-Bold",
-    letterSpacing: 1.6,
+  coverFooter: {
+    borderTopWidth: 1,
+    borderTopColor: "#E5E7EB",
+    paddingTop: 14,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
-  coverRightBrand: {
-    width: 150,
-    alignItems: "flex-end",
-    justifyContent: "flex-end",
-    paddingBottom: 8,
+  coverFooterText: {
+    color: MUTED,
+    fontSize: 9,
   },
-  coverBni: {
-    color: "#FFFFFF",
-    fontSize: 48,
-    fontFamily: "Helvetica-Bold",
-    letterSpacing: 2,
-    lineHeight: 1,
-  },
-  coverMiracles: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontFamily: "Helvetica-Bold",
-    letterSpacing: 3.2,
-    marginTop: 4,
-  },
-  sparkleWrap: {
-    marginBottom: 6,
+  coverAccentBar: {
+    width: 40,
+    height: 3,
+    backgroundColor: RED,
   },
 
   /* ── Thank you (white) ── */
@@ -482,18 +497,6 @@ function formatPhone(phone: string | null | undefined): string | null {
   }
   if (raw.startsWith("+")) return raw;
   return raw;
-}
-
-function Sparkle({ size = 12 }: { size?: number }) {
-  const mid = size / 2;
-  return (
-    <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <Path
-        d={`M${mid} 0 L${mid + size * 0.12} ${mid - size * 0.12} L${size} ${mid} L${mid + size * 0.12} ${mid + size * 0.12} L${mid} ${size} L${mid - size * 0.12} ${mid + size * 0.12} L0 ${mid} L${mid - size * 0.12} ${mid - size * 0.12} Z`}
-        fill="#FFFFFF"
-      />
-    </Svg>
-  );
 }
 
 function RuledBlock({ lines = 3 }: { lines?: number }) {
@@ -607,41 +610,40 @@ export function MemberRosterPDF({
       creator={payload.chapterName}
     >
       <Page size="A4" style={s.cover}>
-        {/* Top — logo + networking nodes (no photo) */}
-        <View style={s.coverTop}>
-          <Image src={logoBase64} style={s.coverTopLogo} />
-          <View style={s.coverArtWrap}>
-            <NetworkingNodes size={240} />
+        <View style={s.coverContent}>
+          <Image src={logoBase64} style={s.coverLogo} />
+          <Text style={s.coverEyebrow}>Chapter Directory</Text>
+          <Text style={s.coverTitle}>Member{"\n"}Roster</Text>
+          <Text style={s.coverChapter}>{payload.chapterName}</Text>
+          <Text style={s.coverTagline}>{payload.tagline}</Text>
+          <View style={s.coverMetaRow}>
+            <View style={s.coverMetaCard}>
+              <Text style={s.coverMetaLabel}>Members</Text>
+              <Text style={s.coverMetaValue}>{payload.memberCount}</Text>
+            </View>
+            <View style={s.coverMetaCard}>
+              <Text style={s.coverMetaLabel}>Edition</Text>
+              <Text style={s.coverMetaValue}>{monthYear}</Text>
+            </View>
           </View>
+          {(payload.categoryGroups?.length ?? 0) > 0 ? (
+            <View>
+              <Text style={s.coverPillsLabel}>Category Groups</Text>
+              <View style={s.coverGroupList}>
+                {payload.categoryGroups.map((group) => (
+                  <View key={group} style={s.coverGroupRow}>
+                    <GroupIcon name={group} size={11} color={RED} />
+                    <Text style={s.coverGroupText}>{group}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
         </View>
-
-        {/* Bottom — red roster sheet panel */}
-        <View style={s.coverBottom}>
-          <View style={s.coverDiagonal}>
-            <Svg width="595" height="404" viewBox="0 0 595 404">
-              {/* Thick white diagonal slash */}
-              <Path d="M-20 320 L420 -20 L460 -20 L20 360 Z" fill="#FFFFFF" />
-            </Svg>
-          </View>
-          <View style={s.coverBottomInner}>
-            <View style={s.coverLeftCopy}>
-              <View style={s.sparkleWrap}>
-                <Sparkle size={14} />
-              </View>
-              <Text style={s.coverRosterTitle}>ROSTER SHEET</Text>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Text style={s.coverCity}>CHENNAI</Text>
-                <Sparkle size={12} />
-              </View>
-              <Text style={s.coverRegion}>NORTH REGION</Text>
-              <Text style={s.coverTerm}>{rosterTermLabel(now)}</Text>
-            </View>
-            <View style={s.coverRightBrand}>
-              <Sparkle size={12} />
-              <Text style={s.coverBni}>BNI</Text>
-              <Text style={s.coverMiracles}>MIRACLES</Text>
-            </View>
-          </View>
+        <View style={s.coverFooter}>
+          <Text style={s.coverFooterText}>Prepared for trusted chapter sharing</Text>
+          <View style={s.coverAccentBar} />
+          <Text style={s.coverFooterText}>{payload.siteDomain}</Text>
         </View>
       </Page>
 
