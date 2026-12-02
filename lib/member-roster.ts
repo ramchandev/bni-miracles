@@ -73,6 +73,20 @@ export function chunkMembers<T>(items: T[], size: number): T[][] {
   return pages.length ? pages : [[]];
 }
 
+/** BNI-style half-year term label, e.g. "OCT - MAR 2027". */
+export function rosterTermLabel(date = new Date()): string {
+  const month = date.getMonth(); // 0-based
+  const year = date.getFullYear();
+  if (month >= 3 && month <= 8) {
+    // Apr (3) – Sep (8)
+    return `APR - SEP ${year}`;
+  }
+  // Oct – Mar
+  const startYear = month >= 9 ? year : year - 1;
+  const endYear = startYear + 1;
+  return `OCT - MAR ${endYear}`;
+}
+
 export function memberInitial(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length >= 2) return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
